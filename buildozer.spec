@@ -1,4 +1,4 @@
-[app]
+[app] android.accept_sdk_license = True
 title = DEVAN BOT
 package.name = devanbot
 package.domain = org.devan.bot
