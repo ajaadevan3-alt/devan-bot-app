@@ -1,24 +1,40 @@
-[app]
+from kivy.app import App
+from kivy.uix.boxlayout import BoxLayout
+from kivy.uix.label import Label
+from kivy.uix.button import Button
+from kivy.uix.textinput import TextInput
 
-title = DEVAN BOT
-package.name = devanbot
-package.domain = org.devan
+class DevanBotLayout(BoxLayout):
+    def __init__(self, **kwargs):
+        super().__init__(**kwargs)
+        self.orientation = 'vertical'
+        self.padding = 20
+        self.spacing = 10
 
-source.dir = .
-source.include_exts = py
+        self.add_widget(Label(text='DEVAN BOT', font_size=32, bold=True, size_hint_y=0.2))
+        self.add_widget(Label(text='Halo! Saya Devan Bot, siap membantu.', font_size=16))
 
-version = 1.0
+        self.input_text = TextInput(hint_text='Ketik pesan disini...', size_hint_y=0.2, multiline=False)
+        self.add_widget(self.input_text)
 
-requirements = python3,kivy
+        self.label_jawaban = Label(text='Bot: ...', font_size=16)
+        self.add_widget(self.label_jawaban)
 
-orientation = portrait
-fullscreen = 0
+        btn = Button(text='KIRIM', size_hint_y=0.2, background_color=(0.2, 0.6, 1, 1))
+        btn.bind(on_press=self.kirim_pesan)
+        self.add_widget(btn)
 
-android.archs = arm64-v8a
-android.api = 35
-android.minapi = 23
+    def kirim_pesan(self, instance):
+        pesan = self.input_text.text.strip()
+        if pesan:
+            self.label_jawaban.text = f'Bot: Kamu bilang "{pesan}"'
+            self.input_text.text = ''
+        else:
+            self.label_jawaban.text = 'Bot: Ketik dulu dong...'
 
-[buildozer]
+class DevanBotApp(App):
+    def build(self):
+        return DevanBotLayout()
 
-log_level = 2
-warn_on_root = 1
+if __name__ == '__main__':
+    DevanBotApp().run()
